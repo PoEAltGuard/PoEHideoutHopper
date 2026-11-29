@@ -1,7 +1,11 @@
 // ==UserScript==
 // @name         PoE Trade Hideout Hopper
 // @namespace    poe-hideout-hopper
-// @version      1.0.0
+// @version      1.1.0
+// @author       AltGuard Dev
+// @homepageURL  https://github.com/PoEAltGuard/PoEHideoutHopper
+// @downloadURL  https://raw.githubusercontent.com/PoEAltGuard/PoEHideoutHopper/main/poe-hideout-hopper.user.js
+// @updateURL    https://raw.githubusercontent.com/PoEAltGuard/PoEHideoutHopper/main/poe-hideout-hopper.user.js
 // @description  Press a (global) hotkey to "Travel to Hideout" on the next listing of the open PoE trade search, one listing per key press.
 // @match        https://www.pathofexile.com/trade/*
 // @match        https://www.pathofexile.com/trade2/*
@@ -21,7 +25,8 @@
  * HOW IT WORKS
  * ------------
  * 1. HOTKEYS
- *    Global hotkeys (working in game) come from hotkey_helper.py, which runs on
+ *    Global hotkeys (working in game) come from HideoutHopper.exe (tray app) or
+ *    hotkey_helper.py - same protocol - which runs on
  *    this PC and exposes key presses at http://127.0.0.1:47321/poll. This script
  *    long-polls that endpoint (GM_xmlhttpRequest, so the site's CSP does not
  *    interfere). If the helper is not running, the same hotkeys work while the
@@ -579,7 +584,7 @@
       const $ = (s) => this.el.querySelector(s);
       $('.hh-conn').innerHTML = Helper.connected
         ? '<span class="hh-dot" style="background:#3fae3f"></span><span class="hh-sub">global keys</span>'
-        : '<span class="hh-dot" style="background:#c33"></span><span class="hh-sub">helper offline</span>';
+        : '<span class="hh-dot" style="background:#c33"></span><span class="hh-sub">app not running</span>';
       $('.hh-pos').textContent = Progress.position();
       const r = State.busy ? { kind: 'unconfirmed', text: 'Working…' } : State.lastResult;
       $('.hh-msg').className = 'hh-msg hh-' + r.kind;
